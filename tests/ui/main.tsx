@@ -186,6 +186,7 @@ const router = createRouter({
       '/tools',
       '/players',
       '/trades',
+      '/trade-replay',
     ].map((path) => createRoute({ getParentRoute: () => rootRoute, path, component: PreviewApp })),
   ]),
   history: createMemoryHistory({

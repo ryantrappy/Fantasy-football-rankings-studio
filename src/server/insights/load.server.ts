@@ -101,7 +101,7 @@ async function loadPlayerCatalog() {
   };
   return namesCache;
 }
-interface SleeperScore {
+export interface SleeperScore {
   players?: string[];
   matchup_id?: number | null;
   roster_id: number;
@@ -115,7 +115,7 @@ interface SleeperProjectionRow {
   player_id?: string;
   stats?: Record<string, number>;
 }
-interface SleeperTransaction {
+export interface SleeperTransaction {
   transaction_id: string;
   status: string;
   type: string;
@@ -424,37 +424,7 @@ async function loadSleeper(league: League, year: number): Promise<InsightsSource
           .join(', ')}; historical scoring is used for those weeks.`,
       });
   }
-  const unique = [
-    ...new Map(
-      transactions
-        .flat()
-        .filter((t) => t.status === 'complete')
-        .map((t) => [t.transaction_id, t]),
-    ).values(),
-  ];
-  const moves: PlayerMove[] = unique.flatMap((t) => {
-    const adds = Object.entries(t.adds || {}).map(([playerId, to]) => ({
-      id: t.transaction_id,
-      week: t.leg,
-      timestamp: t.status_updated,
-      playerId,
-      to: String(to),
-      from: t.drops?.[playerId] == null ? null : String(t.drops[playerId]),
-      type: t.type === 'trade' ? ('trade' as const) : ('pickup' as const),
-    }));
-    const drops = Object.entries(t.drops || {})
-      .filter(([id]) => !t.adds?.[id])
-      .map(([playerId, from]) => ({
-        id: t.transaction_id,
-        week: t.leg,
-        timestamp: t.status_updated,
-        playerId,
-        from: String(from),
-        to: null,
-        type: 'drop' as const,
-      }));
-    return [...adds, ...drops];
-  });
+  const { unique, moves } = sleeperMoves(transactions);
   let results: InsightsSource['results'];
   let playoffGames: InsightsSource['playoffGames'];
   const resultNotes: string[] = [];
@@ -576,7 +546,7 @@ async function loadSleeper(league: League, year: number): Promise<InsightsSource
     ],
   };
 }
-interface EspnEntry {
+export interface EspnEntry {
   lineupSlotId: number;
   playerId?: number;
   playerPoolEntry?: {
@@ -610,7 +580,7 @@ interface EspnTransaction {
   proposedDate: number;
   items?: { type: string; playerId: number; fromTeamId: number; toTeamId: number }[];
 }
-interface EspnSnapshot extends EspnResultsData {
+export interface EspnSnapshot extends EspnResultsData {
   id: number;
   status?: {
     firstScoringPeriod?: number;
@@ -969,36 +939,7 @@ async function loadEspn(
           .join(', ')}; historical scoring is used for those weeks.`,
       });
   }
-  const txs = [
-    ...new Map(
-      transactions
-        .flatMap((d) => d.transactions || [])
-        .filter((t) => t.status === 'EXECUTED')
-        .map((t) => [t.id, t]),
-    ).values(),
-  ];
-  const moves: PlayerMove[] = txs.flatMap((t) =>
-    (t.items || [])
-      .filter(
-        (i) =>
-          ['ADD', 'DROP', 'TRADE'].includes(i.type) ||
-          (i.fromTeamId > 0 && i.toTeamId > 0 && i.fromTeamId !== i.toTeamId),
-      )
-      .map((i) => ({
-        id: t.id,
-        week: t.scoringPeriodId,
-        timestamp: t.processDate || t.proposedDate,
-        playerId: String(i.playerId),
-        from: i.fromTeamId > 0 ? String(i.fromTeamId) : null,
-        to: i.toTeamId > 0 ? String(i.toTeamId) : null,
-        type:
-          i.fromTeamId > 0 && i.toTeamId > 0 && i.fromTeamId !== i.toTeamId
-            ? 'trade'
-            : i.type === 'ADD'
-              ? 'pickup'
-              : 'drop',
-      })),
-  );
+  const moves = espnMoves(transactions);
   return {
     draftCoverage: 'Unavailable: ESPN historical draft/ADP are not exposed by this report loader.',
     draftFormat: 'unknown',
@@ -1087,4 +1028,73 @@ export async function loadInsightsSource(
   return league.leagueType === 0
     ? loadSleeper(league, year)
     : loadEspn(league, year, access, espnProvider);
+}
+
+export function sleeperMoves(transactions: SleeperTransaction[][]) {
+  const unique = [
+    ...new Map(
+      transactions
+        .flat()
+        .filter((t) => t.status === 'complete')
+        .map((t) => [t.transaction_id, t]),
+    ).values(),
+  ];
+  const moves: PlayerMove[] = unique.flatMap((t) => {
+    const adds = Object.entries(t.adds || {}).map(([playerId, to]) => ({
+      id: t.transaction_id,
+      week: t.leg,
+      timestamp: t.status_updated,
+      playerId,
+      to: String(to),
+      from: t.drops?.[playerId] == null ? null : String(t.drops[playerId]),
+      type: t.type === 'trade' ? ('trade' as const) : ('pickup' as const),
+    }));
+    const drops = Object.entries(t.drops || {})
+      .filter(([id]) => !t.adds?.[id])
+      .map(([playerId, from]) => ({
+        id: t.transaction_id,
+        week: t.leg,
+        timestamp: t.status_updated,
+        playerId,
+        from: String(from),
+        to: null,
+        type: 'drop' as const,
+      }));
+    return [...adds, ...drops];
+  });
+  return { unique, moves };
+}
+
+export function espnMoves(transactions: EspnSnapshot[]) {
+  const txs = [
+    ...new Map(
+      transactions
+        .flatMap((d) => d.transactions || [])
+        .filter((t) => t.status === 'EXECUTED')
+        .map((t) => [t.id, t]),
+    ).values(),
+  ];
+  const moves: PlayerMove[] = txs.flatMap((t) =>
+    (t.items || [])
+      .filter(
+        (i) =>
+          ['ADD', 'DROP', 'TRADE'].includes(i.type) ||
+          (i.fromTeamId > 0 && i.toTeamId > 0 && i.fromTeamId !== i.toTeamId),
+      )
+      .map((i) => ({
+        id: t.id,
+        week: t.scoringPeriodId,
+        timestamp: t.processDate || t.proposedDate,
+        playerId: String(i.playerId),
+        from: i.fromTeamId > 0 ? String(i.fromTeamId) : null,
+        to: i.toTeamId > 0 ? String(i.toTeamId) : null,
+        type:
+          i.fromTeamId > 0 && i.toTeamId > 0 && i.fromTeamId !== i.toTeamId
+            ? 'trade'
+            : i.type === 'ADD'
+              ? 'pickup'
+              : 'drop',
+      })),
+  );
+  return moves;
 }

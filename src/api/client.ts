@@ -55,6 +55,7 @@ export function createApi(getToken: () => Promise<string>, subject?: string) {
   };
   const providerKinds = new Set([
     'league-seasons',
+    'trade-replay',
     'insights-v4',
     'league-info',
     'teams',
@@ -440,6 +441,21 @@ export function createApi(getToken: () => Promise<string>, subject?: string) {
             }),
           ),
         5 * 60 * 1000,
+      ),
+    getTradeReplay: (leagueId: string, year: number, refresh = false) =>
+      read(
+        'trade-replay',
+        providerScope(leagueId, year),
+        async (signal) =>
+          unwrap(
+            await functions.getTradeReplay({
+              data: { leagueId, year },
+              headers: await headers(),
+              signal,
+            }),
+          ),
+        insightsCacheOptions(year).staleTime,
+        refresh,
       ),
     getInsights: async (leagueId: string, year: number, refresh = false) => {
       assertActive();

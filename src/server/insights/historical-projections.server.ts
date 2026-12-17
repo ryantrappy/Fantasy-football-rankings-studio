@@ -5,7 +5,16 @@ import { providerRequest } from '../providers/request-limit';
 
 // This endpoint retains forecasts by season/week, but does not establish that
 // today's response is identical to an independently archived pre-kickoff value.
-export async function historicalSleeperProjections(
+export function historicalSleeperProjections(
+  year: number,
+  week: number,
+  scoring: Record<string, number>,
+) {
+  return sleeperWeeklyPoints('projections', year, week, scoring);
+}
+
+export async function sleeperWeeklyPoints(
+  source: 'stats' | 'projections',
   year: number,
   week: number,
   scoring: Record<string, number>,
@@ -18,7 +27,7 @@ export async function historicalSleeperProjections(
         week?: number;
         stats?: Record<string, number>;
       }[]
-    >(`https://api.sleeper.app/projections/nfl/${year}/${week}`, {
+    >(`https://api.sleeper.app/${source}/nfl/${year}/${week}`, {
       params: {
         season_type: 'regular',
         'position[]': ['FLEX', 'K', 'QB', 'RB', 'TE', 'WR', 'DEF', 'DL', 'LB', 'DB'],
@@ -26,8 +35,11 @@ export async function historicalSleeperProjections(
       timeout: 10000,
     }),
   );
-  if (!Array.isArray(data)) throw new Error('Invalid historical Sleeper projection response');
-  const projections = new Map<string, number>();
+  if (!Array.isArray(data))
+    throw new Error(
+      `Invalid historical Sleeper ${source === 'projections' ? 'projection' : 'stats'} response`,
+    );
+  const totals = new Map<string, number>();
   for (const row of data) {
     if (
       !row?.player_id ||
@@ -36,7 +48,7 @@ export async function historicalSleeperProjections(
     )
       continue;
     const points = scoreSleeperProjection(row.stats, scoring);
-    if (points !== undefined) projections.set(row.player_id, points);
+    if (points !== undefined) totals.set(row.player_id, points);
   }
-  return projections;
+  return totals;
 }

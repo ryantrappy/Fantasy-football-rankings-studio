@@ -1,0 +1,133 @@
+.trade-replay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  color: #17223b;
+  font-variant-numeric: tabular-nums;
+}
+.replay-card {
+  background: white;
+  border: 1px solid #dce2ee;
+  border-radius: 12px;
+  padding: clamp(12px, 2vw, 22px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.replay-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.trade-replay h2,
+.trade-replay caption {
+  font-size: 1.08rem;
+  font-weight: 700;
+  text-align: left;
+}
+.trade-replay p {
+  margin-top: 8px;
+  font-size: 0.92rem;
+}
+.trade-replay .replay-warning {
+  color: #844314;
+}
+.trade-replay select,
+.trade-replay button {
+  display: block;
+  max-width: 100%;
+  padding: 7px 10px;
+  background: white;
+  border: 1px solid #9ca9c3;
+  border-radius: 7px;
+  color: #28368f;
+  font-weight: 600;
+  cursor: pointer;
+}
+.trade-replay button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.trade-replay label {
+  max-width: 100%;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.replay-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.replay-choices label {
+  display: flex;
+  gap: 10px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid #dce2ee;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 400;
+}
+.replay-choices label:has(:checked),
+.replay-changed {
+  background: #eff2ff;
+  color: #25358f;
+  border-color: #3949ab;
+  font-weight: 600;
+}
+.replay-choices span {
+  display: block;
+}
+.replay-choices input {
+  margin-top: 3px;
+  accent-color: #3949ab;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.trade-replay table {
+  width: 100%;
+  margin-top: 12px;
+  font-size: clamp(0.78rem, 1.5vw, 0.94rem);
+}
+.trade-replay th,
+.trade-replay td {
+  padding: 9px 4px;
+  border-bottom: 1px solid #e4e8f0;
+  text-align: right;
+}
+.trade-replay :is(th, td):first-child,
+.trade-replay details :is(th, td):nth-child(2) {
+  text-align: left;
+}
+.trade-replay td select {
+  width: 100%;
+  min-width: 0;
+  max-width: min(40vw, 280px);
+  margin-top: 4px;
+  font-size: 0.82rem;
+}
+.trade-replay details {
+  border-top: 1px solid #dce2ee;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.trade-replay summary {
+  cursor: pointer;
+  color: #28368f;
+  font-weight: 700;
+}
+.trade-replay summary .replay-bar {
+  font-weight: 500;
+  color: #17223b;
+  margin-top: 4px;
+}
+
+.trade-replay caption small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: #465672;
+}

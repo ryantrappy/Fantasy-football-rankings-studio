@@ -181,3 +181,13 @@ The existing public scoreboard request supplies both remaining-time and schedule
 Verification: focused cache/provider/component tests cover confirmed versus placeholder dates, explicit byes and unknown teams, provider outages, changed kickoff refreshes, and DST/date conversion. Live browser regressions retain the compact board check and exercise kickoff evidence, source freshness, complete dense desktop/phone rosters, independent scrolling and bounded horizontal layout. See [UI regression guidance](../ui-testing.md).
 
 TASK-153 aligns compact Live matchup button names with the complete visible home/away scores, score order, managed stars and bye/missing-score evidence under the upgraded accessibility checker. Highlight/remove actions, the four-matchup limit, selections and density remain unchanged.
+
+### TASK-168 — Trade replay
+
+- Other tools exposes an authenticated, read-only [Trade replay](../../src/components/TradeReplayPage.tsx) for a selected league and season. Multiple player trades may be undone together. Later actual moves end a player's reversal unless those transfers are also undone. Draft assets and speculative future transactions are excluded.
+- [Replay](../../src/trade-replay.ts) uses completed regular-season head-to-head games. Only changed rosters receive new lineups. Maximize available projections across legal starting slots and score actual points. Show the optimized original roster score when complete to help distinguish lineup decisions from the trade.
+- Assign the best actual eligible free agents from that week's unrostered pool to remaining slots, once per player per week in team ID order. Per-team weekly overrides take priority and can return to automatic selection. Changing the trade set clears overrides.
+- Show actual and replayed W–L–T and points changes including opponents. Exclude incomplete games from both records and disclose coverage, hindsight and projection limitations. [Provider coverage](../../src/server/insights/trade-replay.server.ts) depends on historical Sleeper and ESPN snapshots. ESPN requires single-week matchups. League median games and playoffs are excluded.
+- Verify [provider data](../../src/server/insights/trade-replay.test.ts), [lineups and interactions](../../src/components/TradeReplayPage.test.tsx) and [desktop and mobile navigation](../../tests/ui/trade-replay.spec.ts).
+
+Source: [TASK-168](../../backlog/tasks/task-168%20-%20Replay-a-season-without-selected-trades.md).

@@ -233,8 +233,5 @@ export function summarizeLeague(records: SeasonRecord[]): ManagerSummary[] {
 
 export const luckIndex = (row: ManagerSummary) =>
   percentage(row.actualWins - row.expectedWins, row.luckGames);
-export const visibleManagers = (
-  rows: ManagerSummary[],
-  active: string[],
-  includeFormer: boolean,
-) => (includeFormer ? rows : rows.filter((row) => active.includes(row.key)));
+export const visibleManagers = (rows: ManagerSummary[], active: string[], includeFormer: boolean) =>
+  includeFormer ? rows : rows.filter((row) => active.includes(row.key));

@@ -34,10 +34,12 @@ export function competitionGames(records: SeasonRecord[]) {
         Number.isFinite(g.homePoints) &&
         Number.isFinite(g.awayPoints),
     );
+    const accepted: typeof postseason = [];
     for (const g of postseason) {
       const a = teams.get(g.homeTeamId),
         b = teams.get(g.awayTeamId);
       if (!a || !b || a === b || games.some((x) => x.id === `${year}:${g.id}`)) continue;
+      accepted.push(g);
       games.push({
         id: `${year}:${g.id}`,
         year,
@@ -60,7 +62,7 @@ export function competitionGames(records: SeasonRecord[]) {
     }
     for (const s of scores) {
       if (
-        postseason.some(
+        accepted.some(
           (g) => g.weeks.includes(s.week) && [g.homeTeamId, g.awayTeamId].includes(s.teamId),
         )
       )

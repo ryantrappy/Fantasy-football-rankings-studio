@@ -55,3 +55,19 @@ it('includes verified playoff series once in head-to-head while suppressing week
   expect(pairRecord(x.games, 'a', 'b')).toMatchObject({ games: 1, wins: 1, pointsFor: 180 });
   expect(x.games.find((g) => g.phase === 'playoff')?.week).toBe(2);
 });
+
+it('keeps reciprocal weekly games when a playoff entry has an unknown opponent', () => {
+  const r = season();
+  r.data.playoffGames = [
+    {
+      id: 'invalid',
+      homeTeamId: 'a',
+      awayTeamId: 'missing',
+      weeks: [1],
+      homePoints: 100,
+      awayPoints: 90,
+      elimination: true,
+    },
+  ];
+  expect(pairRecord(competitionGames([r]).games, 'a', 'b').games).toBe(2);
+});

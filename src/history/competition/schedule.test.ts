@@ -48,3 +48,11 @@ it('excludes incomplete league populations from expected and actual comparison',
     games: 2,
   });
 });
+
+it('computes each team’s schedule separately when two teams share a manager', () => {
+  const r = season();
+  r.data.teams[2].managerKey = 'a';
+  const rows = historicalSchedules(r);
+  expect(rows[0]).toMatchObject({ games: 2, weeks: 2, actual: 1.5, difficulty: 85 });
+  expect(rows[2]).toMatchObject({ games: 2, weeks: 2, actual: 2, difficulty: 65 });
+});

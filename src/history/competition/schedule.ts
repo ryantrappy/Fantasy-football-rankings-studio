@@ -6,13 +6,13 @@ export function historicalSchedules(record: SeasonRecord) {
   const end = data.regularSeasonSchedule?.endWeek ?? data.playoffSettings?.regularSeasonEnd;
   return data.teams.map((t) => {
     const key = managerKey(t, year);
-    const own = games.filter((g) => g.a.key === key || g.b.key === key);
+    const own = games.filter((g) => g.a.teamId === t.teamId || g.b.teamId === t.teamId);
     let expected = 0,
       actual = 0,
       opponentPoints = 0,
       usable = 0;
     for (const g of own) {
-      const [a, b] = g.a.key === key ? [g.a, g.b] : [g.b, g.a];
+      const [a, b] = g.a.teamId === t.teamId ? [g.a, g.b] : [g.b, g.a];
 
       opponentPoints += b.points;
       const peers = data.scores.filter(

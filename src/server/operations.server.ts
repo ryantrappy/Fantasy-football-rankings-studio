@@ -6,6 +6,7 @@ import * as credentials from './espn-credentials.server';
 import * as aiCredentials from './ai-credentials.server';
 import { logServerError } from './logging.server';
 import { discoverSeasons } from './insights/seasons.server';
+import { loadTradeReplay } from './insights/trade-replay.server';
 import { loadInsights } from './insights/load.server';
 import { loadLiveLeague } from './live-matchups.server';
 import { z } from 'zod';
@@ -231,6 +232,11 @@ export const operations = {
     const { leagueId } = leagueIdSchema.parse(input);
     const league = await leagues.getLeagueById(leagueId, owner);
     return discoverSeasons(league, await leagues.espnAccess(league, owner));
+  },
+  getTradeReplay: async (owner: string, input: unknown) => {
+    const { leagueId, year } = seasonSchema.parse(input);
+    const league = await leagues.getLeagueById(leagueId, owner);
+    return loadTradeReplay(league, year, await leagues.espnAccess(league, owner));
   },
   getInsights: async (owner: string, input: unknown) => {
     const data = seasonSchema.parse(input);

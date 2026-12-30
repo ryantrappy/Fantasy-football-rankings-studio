@@ -65,6 +65,10 @@ export const getLeagueSeasons = createServerFn({ method: 'GET' })
     run('getLeagueSeasons', (owner) => operations.getLeagueSeasons(owner, data)),
   );
 
+export const getTradeReplay = createServerFn({ method: 'GET' })
+  .validator((data: { leagueId: string; year: number }) => data)
+  .handler(({ data }) => run('getTradeReplay', (owner) => operations.getTradeReplay(owner, data)));
+
 export const getEspnCredentialStatus = createServerFn({ method: 'GET' }).handler(() =>
   run('getEspnCredentialStatus', operations.getEspnCredentialStatus),
 );

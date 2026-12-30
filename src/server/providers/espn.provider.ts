@@ -54,11 +54,13 @@ export default class EspnProvider implements LeagueProvider {
     seasonId: number,
     views: string[],
     week?: number,
+    playerFilter?: Record<string, unknown>,
   ): Promise<T> {
     const params = new URLSearchParams();
     views.forEach((view) => params.append('view', view));
     if (week) params.set('scoringPeriodId', String(week));
     const headers: Record<string, string> = {};
+    if (playerFilter) headers['X-Fantasy-Filter'] = JSON.stringify({ players: playerFilter });
     if (this.access !== 'public') {
       headers.Cookie = `espn_s2=${this.access.espnS2}; SWID=${this.access.swid}`;
     }

@@ -7,6 +7,7 @@ import { InsightsPage } from '../../src/components/InsightsPage';
 import { HistoryPage } from '../../src/components/HistoryPage';
 import { ProfilePage } from '../../src/components/ProfilePage';
 import { ManageLeagues } from '../../src/components/ManageLeagues';
+import { TradeReplayPage } from '../../src/components/TradeReplayPage';
 import { CreateLeague } from '../../src/components/CreateLeague';
 import { PlayerProfilesPage } from '../../src/components/PlayerProfilesPage';
 import { TradeAnalyzerPage } from '../../src/components/TradeAnalyzerPage';
@@ -119,6 +120,25 @@ const appApi = {
   ...editorApi,
   listLeagues: async () => afterPreviewData([league]),
   getInsights: async () => afterPreviewData(data),
+  getTradeReplay: async () => ({
+    teams: { a: 'Fourth & Long', b: 'Sunday Stunners' },
+    notes: [],
+    moves: [{ id: 'tx', playerId: '1', from: 'a', to: 'b', type: 'trade', week: 2, timestamp: 1 }],
+    weeks: [
+      {
+        week: 2,
+        slots: ['QB'],
+        scores: { a: 12, b: 24 },
+        games: [{ home: 'a', away: 'b' }],
+        players: [
+          { id: '1', team: 'b', name: 'Traded QB', eligible: ['QB'], projected: 20, actual: 24 },
+          { id: '2', team: 'a', name: 'Bench QB', eligible: ['QB'], projected: 15, actual: 12 },
+          { id: '3', team: null, name: 'Top scorer', eligible: ['QB'], projected: 6, actual: 27 },
+          { id: '4', team: null, name: 'Alternate QB', eligible: ['QB'], projected: 12, actual: 9 },
+        ],
+      },
+    ],
+  }),
   getRankings: async () => afterPreviewData(await editorApi.getRankings(league.leagueId)),
   getLeague: async () => league,
   getLeagueSeasons: async () => ({
@@ -188,6 +208,12 @@ export function StudioPreview() {
               <TradeAnalyzerPage search={{ leagueId: '123', year: 2026 }} />
             ) : path === '/tools' ? (
               <OtherToolsPage />
+            ) : path === '/trade-replay' ? (
+              <TradeReplayPage
+                key={insightsSearch.year}
+                search={insightsSearch}
+                onContextChange={setInsightsSearch}
+              />
             ) : path === '/overview' ? (
               <WeeklyOverviewPage />
             ) : path === '/profile' ? (

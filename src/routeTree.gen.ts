@@ -24,6 +24,7 @@ import { Route as AuthenticatedPlayoffsRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated.profile'
 import { Route as AuthenticatedSeasonSimulatorRouteImport } from './routes/_authenticated.season-simulator'
 import { Route as AuthenticatedToolsRouteImport } from './routes/_authenticated.tools'
+import { Route as AuthenticatedTradeReplayRouteImport } from './routes/_authenticated.trade-replay'
 import { Route as AuthenticatedTradesRouteImport } from './routes/_authenticated.trades'
 import { Route as SharedKonzSuxRouteImport } from './routes/shared.konz-sux'
 import { Route as AuthenticatedLeaguesManageRouteImport } from './routes/_authenticated.leagues.manage'
@@ -110,6 +111,12 @@ const AuthenticatedToolsRoute = AuthenticatedToolsRouteImport.update({
   path: '/tools',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedTradeReplayRoute =
+  AuthenticatedTradeReplayRouteImport.update({
+    id: '/trade-replay',
+    path: '/trade-replay',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedTradesRoute = AuthenticatedTradesRouteImport.update({
   id: '/trades',
   path: '/trades',
@@ -177,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/season-simulator': typeof AuthenticatedSeasonSimulatorRoute
   '/tools': typeof AuthenticatedToolsRoute
+  '/trade-replay': typeof AuthenticatedTradeReplayRoute
   '/trades': typeof AuthenticatedTradesRoute
   '/shared/konz-sux': typeof SharedKonzSuxRoute
   '/leagues/manage': typeof AuthenticatedLeaguesManageRoute
@@ -202,6 +210,7 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthenticatedProfileRoute
   '/season-simulator': typeof AuthenticatedSeasonSimulatorRoute
   '/tools': typeof AuthenticatedToolsRoute
+  '/trade-replay': typeof AuthenticatedTradeReplayRoute
   '/trades': typeof AuthenticatedTradesRoute
   '/shared/konz-sux': typeof SharedKonzSuxRoute
   '/leagues/manage': typeof AuthenticatedLeaguesManageRoute
@@ -229,6 +238,7 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/season-simulator': typeof AuthenticatedSeasonSimulatorRoute
   '/_authenticated/tools': typeof AuthenticatedToolsRoute
+  '/_authenticated/trade-replay': typeof AuthenticatedTradeReplayRoute
   '/_authenticated/trades': typeof AuthenticatedTradesRoute
   '/shared/konz-sux': typeof SharedKonzSuxRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
@@ -257,6 +267,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/season-simulator'
     | '/tools'
+    | '/trade-replay'
     | '/trades'
     | '/shared/konz-sux'
     | '/leagues/manage'
@@ -282,6 +293,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/season-simulator'
     | '/tools'
+    | '/trade-replay'
     | '/trades'
     | '/shared/konz-sux'
     | '/leagues/manage'
@@ -308,6 +320,7 @@ export interface FileRouteTypes {
     | '/_authenticated/profile'
     | '/_authenticated/season-simulator'
     | '/_authenticated/tools'
+    | '/_authenticated/trade-replay'
     | '/_authenticated/trades'
     | '/shared/konz-sux'
     | '/_authenticated/'
@@ -437,6 +450,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedToolsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/trade-replay': {
+      id: '/_authenticated/trade-replay'
+      path: '/trade-replay'
+      fullPath: '/trade-replay'
+      preLoaderRoute: typeof AuthenticatedTradeReplayRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/trades': {
       id: '/_authenticated/trades'
       path: '/trades'
@@ -522,6 +542,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedSeasonSimulatorRoute: typeof AuthenticatedSeasonSimulatorRoute
   AuthenticatedToolsRoute: typeof AuthenticatedToolsRoute
+  AuthenticatedTradeReplayRoute: typeof AuthenticatedTradeReplayRoute
   AuthenticatedTradesRoute: typeof AuthenticatedTradesRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedLeaguesManageRoute: typeof AuthenticatedLeaguesManageRoute
@@ -540,6 +561,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedSeasonSimulatorRoute: AuthenticatedSeasonSimulatorRoute,
   AuthenticatedToolsRoute: AuthenticatedToolsRoute,
+  AuthenticatedTradeReplayRoute: AuthenticatedTradeReplayRoute,
   AuthenticatedTradesRoute: AuthenticatedTradesRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedLeaguesManageRoute: AuthenticatedLeaguesManageRoute,

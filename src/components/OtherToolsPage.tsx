@@ -7,6 +7,7 @@ const tabs = [
   { path: '/tools', label: 'All tools' },
   { path: '/players', label: 'Players' },
   { path: '/trades', label: 'Trade analyzer' },
+  { path: '/trade-replay', label: 'Trade replay' },
   { path: '/season-simulator', label: 'Season simulator' },
 ] as const;
 
@@ -49,7 +50,7 @@ export function OtherToolsPage() {
       <PageHeading
         title="Other tools"
         eyebrow="Player research and decisions"
-        description="Inspect player evidence, build a trade, or simulate a season with current rosters."
+        description="Inspect player evidence, build or replay a trade, or simulate a season with current rosters."
       />
       <div className="explorer-tools-grid">
         <Link to="/players" search={context} className="explorer-tool-link">
@@ -64,6 +65,11 @@ export function OtherToolsPage() {
           <Icon name="exchange" size={24} />
           <h2>Trade analyzer</h2>
           <p>Compare lineup impact for both teams and turn trade ideas into editable scenarios.</p>
+        </Link>
+        <Link to="/trade-replay" search={context} className="explorer-tool-link">
+          <Icon name="exchange" size={24} />
+          <h2>Trade replay</h2>
+          <p>Undo past trades and see which matchups and records would have changed.</p>
         </Link>
         <Link to="/season-simulator" search={context} className="explorer-tool-link">
           <Icon name="chart" size={24} />

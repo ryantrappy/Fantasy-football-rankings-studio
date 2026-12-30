@@ -37,3 +37,12 @@ it('rates a verified multiweek playoff series as one chronological result', () =
   });
   expect(historicalElo([r]).movements[0].week).toBe(2);
 });
+
+it('preserves total rating when both sides resolve to the same manager', () => {
+  const r = season(2024, [[100, 90, 80, 70]]);
+  r.data.teams[1].managerKey = 'a';
+  const { rankings, movements } = historicalElo([r]);
+  expect(rankings.reduce((sum, row) => sum + row.rating, 0)).toBeCloseTo(4500);
+  expect(rankings.find((row) => row.key === 'a')).toMatchObject({ rating: 1500, games: 0 });
+  expect(movements.map((row) => row.key)).toEqual(['c', 'd']);
+});

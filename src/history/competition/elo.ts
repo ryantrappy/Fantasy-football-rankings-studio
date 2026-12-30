@@ -16,6 +16,8 @@ export function historicalElo(records: SeasonRecord[]) {
     actual: number;
   }[] = [];
   for (const g of games) {
+    // A manager cannot gain or lose rating against themselves.
+    if (g.a.key === g.b.key) continue;
     const ra = ratings.get(g.a.key)!,
       rb = ratings.get(g.b.key)!;
     const expected = 1 / (1 + 10 ** ((rb - ra) / 400));

@@ -25,7 +25,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@emotion/react": "^11.14.0",
-    "@tanstack/ai": "^0.69.0",
+    "@tanstack/ai": "^1.16.0",
     "@tanstack/charts": "^1.1.0",
     "@tanstack/db": "^0.15.0",
     "@tanstack/markdown": "^1.0.0",

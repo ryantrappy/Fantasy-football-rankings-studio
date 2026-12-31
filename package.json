@@ -41,7 +41,7 @@
     "axios": "^1.23.0",
     "csv-parse": "^7.0.3",
     "dotenv": "^18.0.8",
-    "html-to-image": "^1.11.13",
+    "html-to-image": "^2.3.49",
     "jose": "^6.2.12",
     "mongoose": "^9.13.4",
     "motion": "^14.3.0",

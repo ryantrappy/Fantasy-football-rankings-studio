@@ -28,7 +28,7 @@ jobs:
       CI: true
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Use project Node version
         uses: actions/setup-node@v7
         with:
@@ -55,7 +55,7 @@ jobs:
       CI: true
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Use project Node version
         uses: actions/setup-node@v7
         with:
@@ -94,7 +94,7 @@ jobs:
       PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/results.json
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Use project Node version
         uses: actions/setup-node@v7
         with:
@@ -153,7 +153,7 @@ jobs:
       PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/results.json
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Use project Node version
         uses: actions/setup-node@v7
         with:
